@@ -16,7 +16,7 @@
     "threads": true
   },
   "meditations-marcus-aurelius": {
-    "linkedin": false,
+    "linkedin": true,
     "threads": true
   },
   "per-pbr-roe": {
@@ -24,7 +24,7 @@
     "threads": true
   },
   "psychology-of-money": {
-    "linkedin": false,
+    "linkedin": true,
     "threads": true
   },
   "risk-management-basics": {

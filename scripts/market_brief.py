@@ -148,7 +148,16 @@ def fetch_indicators():
         x = (d.get(grp) or {}).get(code)
         if not x:
             continue
-        p = x["price"]
+        p = x.get("price")
+        if p is None and grp == "commodity":
+            # 2026-12 통합 지표 API가 원자재 가격을 비워 보낸다(로그인 전용) → 개별 시세 경로로 대체
+            cat = "energy" if code.startswith("CL") else "metals"
+            a = _safe(_get, f"https://api.stock.naver.com/marketindex/{cat}/{code}")
+            if a and a.get("closePrice"):
+                p = {"currentPrice": a.get("closePrice"), "changePrice": a.get("fluctuations"),
+                     "changeRate": a.get("fluctuationsRatio"), "localTradedAt": a.get("localTradedAt")}
+        if not p:
+            continue
         v = _f(p.get("currentYield") if is_rate else p.get("currentPrice"))
         ch = _f(p.get("yieldChange") if is_rate else p.get("changePrice"))
         rt = None if is_rate else _f(p.get("changeRate"))
