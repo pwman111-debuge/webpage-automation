@@ -32,7 +32,7 @@
 
 **시작일 시가:** 시작일 장 시작 후 `python -X utf8 scripts/portfolio_review.py --set-open` 실행.
 
-**페이스북 게시:** 시황분석·시장 신호등·종목분석·투자 성과 리포트는 각 push 직후 "제네시스 리포트" 페이스북 페이지에 자동 게시한다(승인 불필요). `python -X utf8 scripts/post_facebook.py --link <사이트URL> --message-file -` 에 티저를 stdin으로 넘긴다. 신호등은 링크가 `/signal` 고정이라 `--key signal-YYYY-MM-DD`를 붙인다. `scripts/.posted_facebook.csv` 기록으로 중복을 막는다.
+**페이스북 게시:** 시황분석·시장 신호등·종목분석·투자 성과 리포트·투자 교육글은 각 push 직후 "제네시스 리포트" 페이스북 페이지에 자동 게시한다(승인 불필요). `python -X utf8 scripts/post_facebook.py --link <사이트URL> --message-file -` 에 티저를 stdin으로 넘긴다. 신호등은 링크가 `/signal` 고정이라 `--key signal-YYYY-MM-DD`를 붙인다. `scripts/.posted_facebook.csv` 기록으로 중복을 막는다. 투자 교육글(`content/education/`)은 배포 확인 후 `scripts/auto_post_education.py`(Threads·LinkedIn)와 함께 글마다 티저를 써서 `--link https://genesis-report.com/education/<slug>`로 게시한다.
 - 티저는 전문이 아니다: 첫 줄 훅(숫자 대비) → 핵심 수치 2~3줄(✔) → 사이트에서만 볼 내용 예고 + 👇 → 해시태그 3개(마지막은 #제네시스리포트).
 - 숫자는 보고서 값 그대로 쓴다. 매수·매도 권유나 조언 문구는 금지. 성과 리포트는 끝에 "※ 모의 운용 기록이며 투자 권유가 아닙니다."를 붙인다.
 - 토큰 만료나 오류가 나면 페이스북만 건너뛰고 보고한다. 보고서 push는 그대로 둔다.
