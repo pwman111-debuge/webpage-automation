@@ -1,6 +1,6 @@
 """
 페이스북 페이지 포스팅 (Graph API, 영구 페이지 토큰)
-사용법: python -X utf8 scripts/post_facebook.py --link <URL> --message-file <txt>
+사용법: python -X utf8 scripts/post_facebook.py --link <URL> --message-file <txt | - (stdin)>
         python -X utf8 scripts/post_facebook.py --link <URL> --message "본문" [--key signal-YYYY-MM-DD]
 .env: FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN
 """
@@ -75,7 +75,9 @@ def main():
     parser.add_argument("--force", action="store_true", help="이미 올린 링크도 다시 게시")
     args = parser.parse_args()
 
-    if args.message_file:
+    if args.message_file == "-":
+        message = sys.stdin.read().strip()
+    elif args.message_file:
         with open(args.message_file, encoding="utf-8") as f:
             message = f.read().strip()
     else:

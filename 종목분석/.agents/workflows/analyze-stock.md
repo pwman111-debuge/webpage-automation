@@ -317,5 +317,13 @@ python -X utf8 scripts/post_linkedin.py content/stock-reports/YYYY-MM-DD-[englis
 ```
 포스팅 완료 후 Post URN 보고
 
-#### 7-E. 완료 보고
-커밋 해시, 푸시된 파일 경로, Threads 포스팅 링크, LinkedIn 포스팅 URN을 사용자에게 보고
+#### 7-E. 페이스북 페이지 포스팅
+```bash
+python -X utf8 scripts/post_facebook.py --link https://genesis-report.com/analysis/YYYY-MM-DD-[english-slug] --message-file - <<'FB'
+(페이스북 티저 — 루트 CLAUDE.md "페이스북 게시" 규칙)
+FB
+```
+게시 완료 후 페이스북 게시물 링크 보고
+
+#### 7-F. 완료 보고
+커밋 해시, 푸시된 파일 경로, Threads 포스팅 링크, LinkedIn 포스팅 URN, 페이스북 게시물 링크를 사용자에게 보고
