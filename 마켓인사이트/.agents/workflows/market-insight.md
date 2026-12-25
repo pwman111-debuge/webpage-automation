@@ -189,7 +189,17 @@ python -X utf8 scripts/post_linkedin.py content/market-insight/YYYYMMDD-{slug}.m
 
 Post URN 기록.
 
-### 5-3. 포스팅 실패 시 처리
+### 5-3. 페이스북 포스팅
+
+```bash
+python -X utf8 scripts/post_facebook.py --link https://genesis-report.com/insight/YYYYMMDD-{slug} --message-file - <<'FB'
+(페이스북 티저 — 루트 CLAUDE.md "SNS 게시" 규칙)
+FB
+```
+
+게시물 링크 기록.
+
+### 5-4. 포스팅 실패 시 처리
 
 - **토큰 만료**: `[오류] LINKEDIN_ACCESS_TOKEN` → 사용자에게 재발급 안내
 - **Threads 429**: 5초 대기 후 1회 재시도, 재실패 시 사용자 보고
@@ -207,6 +217,7 @@ Post URN 기록.
 📤 GitHub: {커밋 해시} — origin/main push 완료
 🧵 Threads: https://www.threads.net/post/{post_id}
 💼 LinkedIn: {post_urn}
+📘 Facebook: {게시물 링크}
 ```
 
 ---

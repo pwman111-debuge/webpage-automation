@@ -32,10 +32,15 @@
 
 **시작일 시가:** 시작일 장 시작 후 `python -X utf8 scripts/portfolio_review.py --set-open` 실행.
 
-**페이스북 게시:** 시황분석·시장 신호등·종목분석·투자 성과 리포트·투자 교육글은 각 push 직후 "제네시스 리포트" 페이스북 페이지에 자동 게시한다(승인 불필요). `python -X utf8 scripts/post_facebook.py --link <사이트URL> --message-file -` 에 티저를 stdin으로 넘긴다. 신호등은 링크가 `/signal` 고정이라 `--key signal-YYYY-MM-DD`를 붙인다. `scripts/.posted_facebook.csv` 기록으로 중복을 막는다. 투자 교육글(`content/education/`)은 배포 확인 후 `scripts/auto_post_education.py`(Threads·LinkedIn)와 함께 글마다 티저를 써서 `--link https://genesis-report.com/education/<slug>`로 게시한다.
+**SNS 게시 (황원장 지시 2026-12-25): 앞으로 올리는 모든 글은 스레드·링크드인·페이스북 3곳에 모두 게시한다(승인 불필요).** 시황분석·시장 신호등·종목분석·투자 성과 리포트·마켓인사이트·투자 교육글이 대상이다. 각 push 뒤 게시하고 3곳의 결과를 모두 보고한다.
+- 시황분석·종목분석·투자 성과 리포트·마켓인사이트: `scripts/post_threads.py <mdx>`, `scripts/post_linkedin.py <mdx>`, `scripts/post_facebook.py --link <사이트URL> --message-file -`(티저를 stdin으로).
+- 시장 신호등: `scripts/post_all_sns.py --link https://genesis-report.com/signal --key signal-YYYY-MM-DD --message-file -` 로 티저 하나를 3곳에 게시한다(링크 포함 490자 이하).
+- 새 투자 교육글(`content/education/`): 배포 확인 후 `scripts/auto_post_education.py`(스레드·링크드인)와 `scripts/post_facebook.py --link https://genesis-report.com/education/<slug>`.
+- 크게 보강한 기존 교육글: `scripts/post_all_sns.py --link https://genesis-report.com/education/<slug> --key edu-<slug>-YYYY-MM-DD` 로 새 티저를 써서 다시 게시한다. 오탈자 등 작은 수정은 다시 올리지 않는다.
+- 페이스북과 `post_all_sns.py`는 기록 파일(`scripts/.posted_facebook.csv`, `scripts/.posted_sns.csv`)로 중복을 막는다. `post_threads.py`·`post_linkedin.py`는 중복을 막지 않으므로 같은 글에 두 번 실행하지 않는다.
 - 티저는 전문이 아니다: 첫 줄 훅(숫자 대비) → 핵심 수치 2~3줄(✔) → 사이트에서만 볼 내용 예고 + 👇 → 해시태그 3개(마지막은 #제네시스리포트).
 - 숫자는 보고서 값 그대로 쓴다. 매수·매도 권유나 조언 문구는 금지. 성과 리포트는 끝에 "※ 모의 운용 기록이며 투자 권유가 아닙니다."를 붙인다.
-- 토큰 만료나 오류가 나면 페이스북만 건너뛰고 보고한다. 보고서 push는 그대로 둔다.
+- 토큰 만료나 오류가 나면 그 SNS만 건너뛰고 보고한다. 보고서 push는 그대로 둔다.
 
 **종목분석 규칙:**
 - 새 종목이 편입된 날에만 실행한다. 2026-11-02은 위성 5종목 전부가 대상이다.

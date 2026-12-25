@@ -33,5 +33,13 @@ python -X utf8 scripts/post_linkedin.py content/stock-reports/YYYY-MM-DD-[englis
 ```
 포스팅 완료 후 Post URN 보고
 
-### Step 5. 완료 보고
-커밋 해시, 푸시된 파일 경로, Threads 포스팅 링크, LinkedIn Post URN 보고
+### Step 5. 페이스북 자동 포스팅
+```bash
+python -X utf8 scripts/post_facebook.py --link https://genesis-report.com/analysis/YYYY-MM-DD-[english-slug] --message-file - <<'FB'
+(페이스북 티저 — 루트 CLAUDE.md "SNS 게시" 규칙)
+FB
+```
+포스팅 완료 후 게시물 링크 보고
+
+### Step 6. 완료 보고
+커밋 해시, 푸시된 파일 경로, Threads 포스팅 링크, LinkedIn Post URN, 페이스북 게시물 링크 보고

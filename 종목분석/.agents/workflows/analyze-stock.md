@@ -320,7 +320,7 @@ python -X utf8 scripts/post_linkedin.py content/stock-reports/YYYY-MM-DD-[englis
 #### 7-E. 페이스북 페이지 포스팅
 ```bash
 python -X utf8 scripts/post_facebook.py --link https://genesis-report.com/analysis/YYYY-MM-DD-[english-slug] --message-file - <<'FB'
-(페이스북 티저 — 루트 CLAUDE.md "페이스북 게시" 규칙)
+(페이스북 티저 — 루트 CLAUDE.md "SNS 게시" 규칙)
 FB
 ```
 게시 완료 후 페이스북 게시물 링크 보고
