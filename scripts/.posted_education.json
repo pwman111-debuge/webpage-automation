@@ -11,6 +11,10 @@
     "linkedin": true,
     "threads": true
   },
+  "golden-cross-backtest": {
+    "linkedin": true,
+    "threads": false
+  },
   "kospi-vs-kosdaq": {
     "linkedin": true,
     "threads": true
@@ -42,6 +46,10 @@
   "short-term-trading-techniques": {
     "linkedin": true,
     "threads": true
+  },
+  "target-price-hit-rate": {
+    "linkedin": true,
+    "threads": false
   },
   "technical-analysis-basic": {
     "linkedin": true,
